@@ -1,5 +1,6 @@
 import Chart01 from "../common/Graphs/Chart01";
 import Chart02 from "../common/Graphs/Chart02";
+import Chart03 from "../common/Graphs/Chart03";
 import MetricGroup01 from "../common/Graphs/MetricGroup01";
 
 export default function MainLayout() {
@@ -25,7 +26,7 @@ export default function MainLayout() {
 
                         <div className="col-span-12">
                             {/* <!-- ====== Chart Three Start --> */}
-                            {/* <include src="./partials/chart/chart-03.html" /> */}
+                            <Chart03 />
                             {/* <!-- ====== Chart Three End --> */}
                         </div>
 

@@ -7,7 +7,7 @@ const AppLayout = () => {
     const [sidebarToggle, setSidebarToggle] = useState(true)
     return (
         <>
-            <div className="flex h-screen overflow-hidden">
+            <div className="flex h-screen">
                 <Sidebar sidebarToggle={sidebarToggle} />
                 <div className="flex flex-col flex-1 min-w-0">
                     <Header sidebarToggle={sidebarToggle} setSidebarToggle={setSidebarToggle} />
