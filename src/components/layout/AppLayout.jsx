@@ -4,7 +4,8 @@ import Header from "../common/Header/Header"
 import MainLayout from "./MainLayout"
 
 const AppLayout = () => {
-    const [sidebarToggle, setSidebarToggle] = useState(true)
+    const [sidebarToggle, setSidebarToggle] = useState(false)
+
     return (
         <>
             <div className="flex h-screen">

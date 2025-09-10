@@ -1,7 +1,9 @@
 import Chart01 from "../common/Graphs/Chart01";
 import Chart02 from "../common/Graphs/Chart02";
 import Chart03 from "../common/Graphs/Chart03";
+import Map01 from "../common/Graphs/Map01";
 import MetricGroup01 from "../common/Graphs/MetricGroup01";
+import Table01 from "../common/Graphs/Table01";
 
 export default function MainLayout() {
     return (
@@ -32,13 +34,13 @@ export default function MainLayout() {
 
                         <div className="col-span-12 xl:col-span-5">
                             {/* <!-- ====== Map One Start --> */}
-                            {/* <include src="./partials/map-01.html" /> */}
+                            <Map01 />
                             {/* <!-- ====== Map One End --> */}
                         </div>
 
                         <div className="col-span-12 xl:col-span-7">
                             {/* <!-- ====== Table One Start --> */}
-                            {/* <include src="./partials/table/table-01.html" /> */}
+                            <Table01 />
                             {/* <!-- ====== Table One End --> */}
                         </div>
                     </div>
