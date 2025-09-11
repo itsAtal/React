@@ -1,14 +1,29 @@
-import { useState } from 'react'
-import './App.css'
-import AppLayout from './components/layout/AppLayout'
+import React from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-function App() {
+import AppLayout from "./components/layout/AppLayout";
+import Dashboard from "./components/layout/Dashboard";
+import Product from "./components/Pages/Product/Product";
 
-  return (
-    <>
-    <AppLayout />
-    </>
-  )
-}
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/",
+        element: <Dashboard />,
+      },
+      {
+        path: "/products",
+        element: <Product />,
+      },
+    ],
+  },
+]);
 
-export default App
+const App = () => {
+  return <RouterProvider router={router} />;
+};
+
+export default App;

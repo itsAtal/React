@@ -1,18 +1,20 @@
 import { useState } from "react"
-import Sidebar from "../common/Sidebar/Sidebar"
 import Header from "../common/Header/Header"
-import MainLayout from "./MainLayout"
+import { Outlet } from 'react-router-dom';
+import MainLayout from "./Dashboard"
+import Sidebar from "../common/Sidebar/Sidebar";
 
 const AppLayout = () => {
-    const [sidebarToggle, setSidebarToggle] = useState(true)
+    const [sidebarToggle, setSidebarToggle] = useState(false)
+
     return (
         <>
-            <div className="flex h-screen">
+            <div className="flex h-screen overflow-hidden">
                 <Sidebar sidebarToggle={sidebarToggle} />
-                <div className="flex flex-col flex-1 min-w-0">
+                <div className="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
                     <Header sidebarToggle={sidebarToggle} setSidebarToggle={setSidebarToggle} />
                     {/* page content goes here */}
-                    <MainLayout />
+                    <Outlet />
                 </div>
             
             </div>
