@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Checkbox from "../../common/FormElements/Checkbox"
 import { products } from './productData';
+import { Link } from 'react-router-dom';
 
 const Product = () => {
 
@@ -8,6 +9,7 @@ const Product = () => {
     const [sort, setSort] = useState({ key: "name", asc: true });
     const [page, setPage] = useState(1);
     const perPage = 7;
+    const [isChecked, setIsChecked] = useState(false);
 
     // Sorting logic
     const sortBy = (key) => {
@@ -90,7 +92,7 @@ const Product = () => {
             <main>
                 <div className="mx-auto max-w-(--breakpoint-2xl) p-4 md:p-6">
                     {/* <!-- Breadcrumb Start --> */}
-                    <h2 className="text-xl font-semibold text-gray-800 dark:text-white/90 mb-4">Products</h2>
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-white/90 mb-5">Products</h2>
                     {/* <!-- Breadcrumb End --> */}
 
                     <div
@@ -124,12 +126,14 @@ const Product = () => {
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-download-icon lucide-download"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
                                         </button>
 
+                                        <Link to='/add-product'>
                                         <button
                                             className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
                                             Add Product
                                         </button>
+                                            </Link>
                                     </div>
                                 </div>
 
@@ -199,8 +203,9 @@ const Product = () => {
                                         <thead>
                                             <tr className="border-gray-100 border-y dark:border-gray-800">
                                                 <th className="py-3">
-                                                    <div className="flex items-center">
-                                                        <Checkbox value='' />
+                                                    <div className="flex items-center w-1 h-1"
+                                                        checked={isChecked}>
+                                                        <Checkbox value='' checked={setIsChecked}/>
                                                     </div>
                                                 </th>
                                                 <th className="py-3">
@@ -289,7 +294,6 @@ const Product = () => {
                                                                 </div>
                                                                 <div>
                                                                     <p className="font-medium text-gray-800 text-sm dark:text-white/90">{product.name}</p>
-                                                                    <span className="text-gray-500 text-xs dark:text-gray-400">{product.category}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -329,10 +333,53 @@ const Product = () => {
                                         </tbody>
 
                                     </table>
-                                    <div>
-                                        <button onClick={prevPage} disabled={page === 1}>Prev</button>
-                                        <span>Page {page} of {totalPages()}</span>
-                                        <button onClick={nextPage} disabled={page === totalPages()}>Next</button>
+                                    <div className='flex flex-col gap-2 mb-4 sm:flex-row sm:items-center sm:justify-between'>
+                                        <div className='flex gap-1'>
+                                            <span className='block text-sm font-medium text-gray-500 dark:text-gray-400'>
+                                                Showing
+                                            </span>
+                                            <span className='text-gray-800 text-sm font-medium dark:text-white/90'>
+                                                {startItem()}
+                                            </span>
+                                            <span className='block text-sm font-medium text-gray-500 dark:text-gray-400'>
+                                                to
+                                            </span>
+                                            <span className='text-gray-800 text-sm font-medium dark:text-white/90'>
+                                                {endItem()}
+                                            </span>
+                                            <span className='block text-sm font-medium text-gray-500 dark:text-gray-400'>
+                                                of
+                                            </span>
+                                            <span className='text-gray-800 text-sm font-medium dark:text-white/90'>
+                                                {products.length}
+                                            </span>
+                                        </div>
+                                        <div className='flex w-full items-center justify-between gap-2 rounded-lg bg-gray-50 p-4 sm:w-auto sm:justify-normal sm:rounded-none sm:bg-transparent sm:p-0 dark:bg-gray-900 dark:sm:bg-transparent'>
+                                            <button
+                                                className='inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-base font-medium text-gray-700 shadow-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200'
+                                                onClick={prevPage} disabled={page === 1}>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                                            </button>
+                                            {Array.from({ length: totalPages() }, (_, index) => (
+                                                <button
+                                                    key={index + 1}
+                                                    className={`inline-flex items-center justify-center text-base font-medium rounded-full 
+                                                            ${page === index + 1
+                                                            ? 'inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]'
+                                                            : 'inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-base font-medium text-gray-700 shadow-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200'}`}
+                                                    onClick={() => goToPage(index + 1)}
+                                                >
+                                                    {index + 1}
+                                                </button>
+                                            ))}
+
+                                            <button
+                                                className='inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-base font-medium text-gray-700 shadow-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200'
+                                                onClick={nextPage} disabled={page === totalPages()}>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

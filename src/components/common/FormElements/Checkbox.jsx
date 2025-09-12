@@ -1,7 +1,7 @@
 import { useState } from "react"
 
-export default function Checkbox({ value }) {
-    const [checkboxToggle, setChecked] = useState(true)
+export default function Checkbox({ value, checked }) {
+    const [checkboxToggle, setChecked] = useState(false)
     return (
         <div x-data="{ checkboxToggle: false }">
             <label htmlFor="checkboxLabelOne"

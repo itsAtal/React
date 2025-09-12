@@ -129,11 +129,11 @@ export default function Sidebar({ page, sidebarToggle }) {
 
                             {/* <!-- Menu Item Calendar --> */}
                             <li
-                                onClick={() => handleClick('Calender')}
-                                className={`menu-item gap-2 group ${selected === 'Calender' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                                onClick={() => handleClick('Products')}
+                                className={`menu-item gap-2 group ${selected === 'Products' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
                                     href="products"
-                                    onClick={() => setSelected('Calender')}
+                                    onClick={() => setSelected('Products')}
                                     className={`menu-item m-2 flex gap-2 ${(selected === 'Calendar') && (page === 'calendar') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shopping-cart-icon lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
@@ -147,26 +147,26 @@ export default function Sidebar({ page, sidebarToggle }) {
                             </li>
                             {/* <!-- Menu Item Calendar --> */}
 
-                            {/* <!-- Menu Item Profile --> */}
-                            <li onClick={() => handleClick('Profile')}
-                                className={`menu-item gap-2 group ${selected === 'Profile' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                            {/* <!-- Menu Item Add Product --> */}
+                            <li onClick={() => handleClick('Add Product')}
+                                className={`menu-item gap-2 group ${selected === 'Add Product' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
                                     href="#"
-                                    onClick={() => setSelected('Profile')}
-                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Profile') && (page === 'profile') ? 'menu-item-active' : 'menu-item-inactive'}`}
+                                    onClick={() => setSelected('Add Product')}
+                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Add Product') && (page === 'Add Product') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
-                                        className={`lucide lucide-circle-user-round-icon lucide-circle-user-round ${(selected === 'Profile') && (page === 'profile') ? 'menu-item-icon-active' : 'menu-item-icon-inactive'}`}
+                                        className={`lucide lucide-circle-user-round-icon lucide-circle-user-round ${(selected === 'Add Product') && (page === 'Add Product') ? 'menu-item-icon-active' : 'menu-item-icon-inactive'}`}
                                     ><path d="M18 20a6 6 0 0 0-12 0" /><circle cx="12" cy="10" r="4" /><circle cx="12" cy="12" r="10" /></svg>
 
                                     <span
                                         className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
                                     >
-                                        User Profile
+                                        Add Product
                                     </span>
                                 </a>
                             </li>
-                            {/* <!-- Menu Item Profile --> */}
+                            {/* <!-- Menu Item Add Product --> */}
 
                             {/* <!-- Menu Item Forms --> */}
                             <li
