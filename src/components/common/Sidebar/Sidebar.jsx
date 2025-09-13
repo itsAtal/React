@@ -151,7 +151,7 @@ export default function Sidebar({ page, sidebarToggle }) {
                             <li onClick={() => handleClick('Add Product')}
                                 className={`menu-item gap-2 group ${selected === 'Add Product' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
-                                    href="#"
+                                    href="/add-product"
                                     onClick={() => setSelected('Add Product')}
                                     className={`menu-item m-2 flex gap-2 ${(selected === 'Add Product') && (page === 'Add Product') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
@@ -168,25 +168,25 @@ export default function Sidebar({ page, sidebarToggle }) {
                             </li>
                             {/* <!-- Menu Item Add Product --> */}
 
-                            {/* <!-- Menu Item Forms --> */}
+                            {/* <!-- Menu Item Billing --> */}
                             <li
-                                onClick={() => handleClick('Forms')}
-                                className={`menu-item gap-2 group ${selected === 'Forms' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                                onClick={() => handleClick('Billing')}
+                                className={`menu-item gap-2 group ${selected === 'Billing' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
-                                    href="#"
-                                    onClick={() => handleClick('Forms')}
-                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Forms') || (page === 'formElements' || page === 'formLayout' || page === 'proFormElements' || page === 'proFormLayout') ? 'menu-item-active' : 'menu-item-inactive'}`}
+                                    href="/billing"
+                                    onClick={() => handleClick('Billing')}
+                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Billing') || (page === 'formElements' || page === 'formLayout' || page === 'proFormElements' || page === 'proFormLayout') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-receipt-text-icon lucide-receipt-text"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
 
                                     <span
                                         className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
                                     >
-                                        Forms
+                                        Billing
                                     </span>
 
                                     <svg
-                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Forms') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
+                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Billing') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
                                         width="20"
                                         height="20"
                                         viewBox="0 0 20 20"
@@ -202,27 +202,9 @@ export default function Sidebar({ page, sidebarToggle }) {
                                         />
                                     </svg>
                                 </a>
-
-                                {/* <!-- Dropdown Menu Start --> */}
-                                <div
-                                    className={`overflow-hidden transform translate ${(selected === 'Forms') ? 'block' : 'hidden'}`}
-                                >
-                                    <ul
-                                        className={`flex flex-col gap-1 mt-2 menu-dropdown pl-9 ${sidebarToggle ? 'lg:hidden' : 'flex'}`}
-                                    >
-                                        <li>
-                                            <a
-                                                href="form-elements.html"
-                                                className={`menu-dropdown-item  font-medium text-sm ${page === 'formElements' ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive'}`}
-                                            >
-                                                Form Elements
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
                                 {/* <!-- Dropdown Menu End --> */}
                             </li>
-                            {/* <!-- Menu Item Forms --> */}
+                            {/* <!-- Menu Item Billing --> */}
 
                             {/* <!-- Menu Item Tables --> */}
                             <li
