@@ -6,6 +6,7 @@ import Dashboard from "./components/layout/Dashboard";
 import Product from "./components/Pages/Product/Product";
 import AddProduct from "./components/Pages/Product/AddProduct";
 import Billing from "./components/Pages/Billing/Billing";
+import Invoice from "./components/Pages/Invoice/Invoice";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
       {
         path: "/billing",
         element: <Billing />
+      },
+      {
+        path: "/invoice",
+        element: <Invoice />
       },
     ],
   },

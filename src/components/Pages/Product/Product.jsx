@@ -11,6 +11,26 @@ const Product = () => {
     const perPage = 7;
     const [isChecked, setIsChecked] = useState(false);
 
+    const handleCheckboxChange = (productId) => {
+        setSelected((prevSelected) => {
+            if (prevSelected.includes(productId)) {
+                return prevSelected.filter((id) => id !== productId);
+            } else {
+                return [...prevSelected, productId];
+            }
+        });
+    };
+
+    const handleHeaderCheckboxChange = () => {
+        if (selected.length === products.length) {
+            // Deselect all
+            setSelected([]);
+        } else {
+            // Select all
+            setSelected(products.map((product) => product.id));
+        }
+    };
+
     // Sorting logic
     const sortBy = (key) => {
         if (sort.key === key) {
@@ -53,19 +73,7 @@ const Product = () => {
         }
     };
 
-    const toggleAll = () => {
-        const ids = paginatedProducts().map((p) => p.id);
-        if (isAllSelected()) {
-            setSelected(selected.filter((id) => !ids.includes(id)));
-        } else {
-            setSelected([...new Set([...selected, ...ids])]);
-        }
-    };
-
-    const isAllSelected = () => {
-        const ids = paginatedProducts().map((p) => p.id);
-        return ids.length > 0 && ids.every((id) => selected.includes(id));
-    };
+    const isAllSelected = selected.length === products.length;
 
     const startItem = () => {
         return products.length === 0 ? 0 : (page - 1) * perPage + 1;
@@ -127,13 +135,13 @@ const Product = () => {
                                         </button>
 
                                         <Link to='/add-product'>
-                                        <button
-                                            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]"
-                                        >
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
-                                            Add Product
-                                        </button>
-                                            </Link>
+                                            <button
+                                                className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                                                Add Product
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
 
@@ -205,7 +213,10 @@ const Product = () => {
                                                 <th className="py-3">
                                                     <div className="flex items-center w-1 h-1"
                                                         checked={isChecked}>
-                                                        <Checkbox value='' checked={setIsChecked}/>
+                                                        <Checkbox
+                                                            checked={isAllSelected}
+                                                            onChange={handleHeaderCheckboxChange}
+                                                        />
                                                     </div>
                                                 </th>
                                                 <th className="py-3">
@@ -281,7 +292,10 @@ const Product = () => {
                                                         <div className="flex items-center">
                                                             <div className="flex items-center gap-3">
                                                                 <div className="h-[50px] w-[50px] overflow-hidden rounded-md">
-                                                                    <Checkbox value={selected.includes(product.id)} onChange={() => this.toggleSelect(product.id)} />
+                                                                    <Checkbox
+                                                                        checked={selected.includes(product.id)}
+                                                                        onChange={() => handleCheckboxChange(product.id)}
+                                                                    />
                                                                 </div>
                                                             </div>
                                                         </div>

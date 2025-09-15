@@ -196,7 +196,7 @@ const AddProduct = () => {
 
                                 <div className="space-y-6 border-t border-gray-100 p-5 sm:p-6 dark:border-gray-800">
                                     <form
-                                        className="dropzone hover:border-brand-500! dark:hover:border-brand-500! rounded-xl border border-dashed! border-gray-300! bg-gray-50 p-7 lg:p-10 dark:border-gray-700! dark:bg-gray-900"
+                                        className="dropzone hover:border-[#5179fa]! dark:hover:border-[#5179fa]! rounded-xl border border-dashed! border-gray-300! bg-gray-50 p-7 lg:p-10 dark:border-gray-700! dark:bg-gray-900"
                                         id="demo-upload"
                                         action="/upload"
                                     >

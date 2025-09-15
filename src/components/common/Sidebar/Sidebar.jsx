@@ -202,9 +202,45 @@ export default function Sidebar({ page, sidebarToggle }) {
                                         />
                                     </svg>
                                 </a>
-                                {/* <!-- Dropdown Menu End --> */}
                             </li>
                             {/* <!-- Menu Item Billing --> */}
+
+                            {/* <!-- Menu Item Billing --> */}
+                            <li
+                                onClick={() => handleClick('Invoice')}
+                                className={`menu-item gap-2 group ${selected === 'Invoice' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                                <a
+                                    href="/Invoice"
+                                    onClick={() => handleClick('Invoice')}
+                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Invoice') || (page === 'formElements' || page === 'formLayout' || page === 'proFormElements' || page === 'proFormLayout') ? 'menu-item-active' : 'menu-item-inactive'}`}
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-receipt-text-icon lucide-receipt-text"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
+
+                                    <span
+                                        className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
+                                    >
+                                        Invoice
+                                    </span>
+
+                                    <svg
+                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Invoice') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 20 20"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M4.79175 7.39584L10.0001 12.6042L15.2084 7.39585"
+                                            stroke=""
+                                            strokeWidth="1.5"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </a>
+                            </li>
+                            {/* <!-- Menu Item Invoice --> */}
 
                             {/* <!-- Menu Item Tables --> */}
                             <li
