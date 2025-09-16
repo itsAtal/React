@@ -1,59 +1,76 @@
 import { useState, useRef, useEffect } from "react"
+import { invoice } from './InvoiceData'
+import { Link } from "react-router-dom";
 
 const Invoice = () => {
+    const itemsPerPage = 10;
+
     const [status, filterStatus] = useState('All Invoices');
     const [showFilter, setShowFilter] = useState(false);
     const filterRef = useRef(null);
     const [selected, setSelected] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const totalPages = 10;
-    const itemsPerPage = 10;
-    const visiblePages = Array.from({ length: totalPages }, (_, index) => index + 1);
     const [dropdownOpen, setDropdownOpen] = useState(null);
-    const isAllSelected = false
-    const sortBy = 'name'
-    const dropdownRef = useRef(null);
-    const [openDropDown, setOpenDropDown] = useState(null);
+    const [sortBy, setSortBy] = useState(null);
     const dropdownRefs = useRef({});
+    const [searchText, setSearchText] = useState('');
+    const [sortDirection, setSortDirection] = useState("asc");
+    const [page, setPage] = useState(1);
+    const [filteredInvoices, setFilteredInvoices] = useState(invoice);
 
-    const handleClickOutside = (event) => {
-        if (event.target.closest('.dropdown-container') === null) {
-            setOpenDropDown(false);
+    const sort = (key) => {
+        const newDirection = sortBy === key && sortDirection === "asc" ? "desc" : "asc";
+        setSortBy(key);
+        setSortDirection(newDirection);
+
+        filteredInvoices.sort((a, b) => {
+            if (a[key] < b[key]) return sortDirection === "asc" ? -1 : 1;
+            if (a[key] > b[key]) return sortDirection === "asc" ? 1 : -1;
+            return 0;
+        });
+    };
+
+    const paginate = (array, pageNumber, pageSize) => {
+        return array.slice((pageNumber - 1) * pageSize, pageNumber * pageSize);
+    };
+
+    const handleNextPage = () => {
+        if (currentPage < Math.ceil(filteredInvoices.length / itemsPerPage)) {
+            setCurrentPage(currentPage + 1);
         }
     };
 
-    const handleFilterStatus = (status) => {
-        filterStatus(status);
+    const handlePrevPage = () => {
+        if (currentPage > 1) {
+            setCurrentPage(currentPage - 1);
+        }
     };
 
-    const invoice = [
-        { id: 1, orderId: "#3001", status: "paid", customer: "John Doe", creationDate: "2023-08-15", dueDate: "2023-09-15", total: 100, email: 'jason.smith001@gmail.com' },
-        { id: 2, orderId: "#3002", status: "unpaid", customer: "Jane Doe", creationDate: "2023-07-25", dueDate: "2023-08-25", total: 150, email: 'lisa.jones2023@gmail.com' },
-        { id: 3, orderId: "#3003", status: "paid", customer: "Sarah Lee", creationDate: "2023-08-18", dueDate: "2023-09-18", total: 200, email: 'mark.brown_94@gmail.com' },
-        { id: 4, orderId: "#3004", status: "unpaid", customer: "Chris Evans", creationDate: "2023-07-30", dueDate: "2023-08-30", total: 250, email: 'emily.white09@gmail.com' },
-        { id: 5, orderId: "#3005", status: "paid", customer: "Anna Martin", creationDate: "2023-08-12", dueDate: "2023-09-12", total: 300, email: 'david_clark88@gmail.com' },
-        { id: 6, orderId: "#3006", status: "unpaid", customer: "Kevin Lee", creationDate: "2023-07-22", dueDate: "2023-08-22", total: 120, email: 'anna.martin77@gmail.com' },
-        { id: 7, orderId: "#3007", status: "paid", customer: "Sophia Roberts", creationDate: "2023-08-10", dueDate: "2023-09-10", total: 180, email: 'kevin.lee_56@gmail.com' },
-        { id: 8, orderId: "#3008", status: "unpaid", customer: "James Wilson", creationDate: "2023-07-28", dueDate: "2023-08-28", total: 220, email: 'sophia.roberts24@gmail.com' },
-        { id: 9, orderId: "#3009", status: "paid", customer: "Emily Jameson", creationDate: "2023-08-05", dueDate: "2023-09-05", total: 130, email: 'james.wilson2023@gmail.com' },
-        { id: 10, orderId: "#3011", status: "unpaid", customer: "Chris Wilson", creationDate: "2023-07-18", dueDate: "2023-08-18", total: 140, email: 'chloe.miller_31@gmail.com' },
-        { id: 11, orderId: "#3012", status: "paid", customer: "David Clark", creationDate: "2023-08-25", dueDate: "2023-09-25", total: 110, email: 'john.doe123@gmail.com' },
-        { id: 12, orderId: "#3013", status: "unpaid", customer: "Mia Stone", creationDate: "2023-07-17", dueDate: "2023-08-17", total: 160, email: 'sarah.miller_89@gmail.com' },
-        { id: 13, orderId: "#3014", status: "paid", customer: "Oliver Green", creationDate: "2023-08-09", dueDate: "2023-09-09", total: 190, email: 'mike.brown87@gmail.com' },
-        { id: 14, orderId: "#3015", status: "unpaid", customer: "Rachel Adams", creationDate: "2023-07-20", dueDate: "2023-08-20", total: 210, email: 'jason.smith001@gmail.com' },
-        { id: 15, orderId: "#3016", status: "paid", customer: "Johnathan Doe", creationDate: "2023-08-14", dueDate: "2023-09-14", total: 170, email: 'lisa.jones2023@gmail.com' },
-        { id: 16, orderId: "#3016", status: "unpaid", customer: "Olivia Taylor", creationDate: "2023-07-12", dueDate: "2023-08-12", total: 230, email: 'mark.brown_94@gmail.com' },
-        { id: 17, orderId: "#3017", status: "paid", customer: "Ethan Harris", creationDate: "2023-08-20", dueDate: "2023-09-20", total: 210, email: 'emily.white09@gmail.com' },
-        { id: 18, orderId: "#3018", status: "unpaid", customer: "Charlotte Lewis", creationDate: "2023-07-26", dueDate: "2023-08-26", total: 190, email: 'david_clark88@gmail.com' },
-        { id: 19, orderId: "#3019", status: "paid", customer: "Grace Morgan", creationDate: "2023-08-11", dueDate: "2023-09-11", total: 140, email: 'anna.martin77@gmail.com' },
-        { id: 20, orderId: "#3020", status: "unpaid", customer: "Zoe Harris", creationDate: "2023-07-19", dueDate: "2023-08-19", total: 250, email: 'kevin.lee_56@gmail.com' }
-    ];
+    // Get paginated invoices
+    const paginatedInvoices = paginate(filteredInvoices, currentPage, itemsPerPage);
 
-    const filteredInvoices = invoice.filter(inv => {
-        console.log(inv.status.toLowerCase())
-        if (status === 'All Invoices') return true;
-        return inv.status.toLowerCase() === status;
-    });
+    const handleFilterStatus = (newStatus) => {
+        filterStatus(newStatus);
+        filterInvoices(searchText, newStatus);
+    };
+
+    const filterSearch = (event) => {
+        const query = event.target.value.toLowerCase();
+        setSearchText(query);
+        filterInvoices(query, status);
+    };
+
+    const filterInvoices = (query, status) => {
+        const result = invoice.filter((inv) => {
+            const matchesStatus =
+                status === 'All Invoices' || inv.status.toLowerCase() === status.toLowerCase();
+            const matchesCustomer = inv.customer.toLowerCase().includes(query);
+            return matchesStatus && matchesCustomer;
+        });
+        setFilteredInvoices(result);
+    };
+
+    const totalPages = Math.ceil(filteredInvoices.length / itemsPerPage);
 
     const handleClickAway = (event) => {
         if (filterRef.current && !filterRef.current.contains(event.target)) {
@@ -83,9 +100,17 @@ const Invoice = () => {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [dropdownOpen]);
 
-    const goToPage = (page) => setCurrentPage(page);
-    const previousPage = () => setCurrentPage((prev) => Math.max(prev - 1, 1));
-    const nextPage = () => setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+    const previousPage = () => {
+        if (currentPage > 1) setCurrentPage(currentPage - 1);
+    };
+
+    const nextPage = () => {
+        if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    };
+
+    const goToPage = (page) => {
+        setCurrentPage(page);
+    };
 
     const handleShowFilter = () => setShowFilter((prev) => !prev);
 
@@ -122,15 +147,17 @@ const Invoice = () => {
                             <div className="rounded-2xl border-b border-gray-200 bg-white px-4 pb-3 pt-4 dark:border-gray-800 dark:bg-red/[0.03] xs:px-6">
                                 <div className="mb-6 flex justify-between">
                                     <div>
-                                        <h3 className="text-sm mt-5 font-medium text-gray-800 dark:text-white/90">
+                                        <h3 className="text-lg mt-5 font-medium text-gray-800 dark:text-white/90">
                                             Overview
                                         </h3>
                                     </div>
                                     <div className="">
-                                        <button className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
-                                            Create an Invoice
-                                        </button>
+                                        <Link to='/create-invoice'>
+                                            <button className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-[#5179fa] shadow-theme-xs hover:bg-[#5179fa]">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                                                Create an Invoice
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
                                 <div className="mb-4 grid grid-cols-1 rounded-xl border border-gray-200 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-gray-800 dark:border-gray-800">
@@ -217,6 +244,7 @@ const Invoice = () => {
                                                     type="text"
                                                     placeholder="Search..."
                                                     className="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent py-2.5 pr-4 pl-11 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden xl:w-[300px] dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
+                                                    onKeyDown={filterSearch}
                                                 />
                                             </div>
 
@@ -446,9 +474,9 @@ const Invoice = () => {
                                         </tr>
                                     </thead>
                                     <tbody className="divide-x divide-y divide-gray-200 dark:divide-gray-800">
-                                        {filteredInvoices.map((inv) => (
+                                        {paginatedInvoices.map((inv) => (
                                             <tr key={inv.id}>
-                                                <td className="p-4 whitespace-nowrap">
+                                                <td className="p-4 whitespace-nowrap pl-8">
                                                     <input
                                                         type="checkbox"
                                                         checked={selected.includes(inv.id)}
@@ -537,8 +565,7 @@ const Invoice = () => {
                                     <button
                                         onClick={previousPage}
                                         disabled={currentPage === 1}
-                                        className={`shadow-theme-xs flex items-center gap-2 rounded-lg border border-gray-300 bg-white p-2 text-gray-700 hover:bg-gray-50 hover:text-gray-800 sm:p-2.5 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-                                            }`}
+                                        className={`flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
                                     >
                                         <span>
                                             <svg
@@ -565,47 +592,24 @@ const Invoice = () => {
                                     </span>
 
                                     {/* Page Buttons */}
-                                    <ul className="hidden items-center gap-0.5 sm:flex">
-                                        {visiblePages.map((page) => (
-                                            <li key={page}>
-                                                <a
-                                                    href="#"
-                                                    onClick={() => goToPage(page)}
-                                                    className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium ${page === currentPage
-                                                        ? "bg-brand-500 text-white"
-                                                        : "hover:bg-brand-500 text-gray-700 hover:text-white dark:text-gray-400 dark:hover:text-white"
-                                                        }`}
+                                    <ul className="hidden sm:flex items-center gap-0.5">
+                                        {[...Array(totalPages)].map((_, index) => (
+                                            <li key={index}>
+                                                <button
+                                                    onClick={() => goToPage(index + 1)}
+                                                    className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium ${currentPage === index + 1 ? "bg-[#5179fa] text-white" : "hover:bg-[#5179fa] text-gray-700 hover:text-white dark:text-gray-400 dark:hover:text-white"}`}
                                                 >
-                                                    {page}
-                                                </a>
+                                                    {index + 1}
+                                                </button>
                                             </li>
                                         ))}
-                                        {visiblePages[visiblePages.length - 1] < totalPages && (
-                                            <>
-                                                <li>
-                                                    <span className="flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium text-gray-700 dark:text-gray-400">
-                                                        ...
-                                                    </span>
-                                                </li>
-                                                <li>
-                                                    <a
-                                                        href="#"
-                                                        onClick={() => goToPage(totalPages)}
-                                                        className="hover:bg-brand-500 flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium text-gray-700 hover:text-white dark:text-gray-400 dark:hover:text-white"
-                                                    >
-                                                        {totalPages}
-                                                    </a>
-                                                </li>
-                                            </>
-                                        )}
                                     </ul>
 
                                     {/* Next Button */}
                                     <button
                                         onClick={nextPage}
                                         disabled={currentPage === totalPages}
-                                        className={`shadow-theme-xs flex items-center gap-2 rounded-lg border border-gray-300 bg-white p-2 text-gray-700 hover:bg-gray-50 hover:text-gray-800 sm:p-2.5 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
-                                            }`}
+                                        className={`flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
                                     >
                                         <span>
                                             <svg

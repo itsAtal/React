@@ -210,7 +210,7 @@ export default function Sidebar({ page, sidebarToggle }) {
                                 onClick={() => handleClick('Invoice')}
                                 className={`menu-item gap-2 group ${selected === 'Invoice' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
-                                    href="/Invoice"
+                                    href="/invoice"
                                     onClick={() => handleClick('Invoice')}
                                     className={`menu-item m-2 flex gap-2 ${(selected === 'Invoice') || (page === 'formElements' || page === 'formLayout' || page === 'proFormElements' || page === 'proFormLayout') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
@@ -219,7 +219,7 @@ export default function Sidebar({ page, sidebarToggle }) {
                                     <span
                                         className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
                                     >
-                                        Invoice
+                                        Invoices
                                     </span>
 
                                     <svg
@@ -242,25 +242,25 @@ export default function Sidebar({ page, sidebarToggle }) {
                             </li>
                             {/* <!-- Menu Item Invoice --> */}
 
-                            {/* <!-- Menu Item Tables --> */}
+                            {/* <!-- Menu Item Single Invoice --> */}
                             <li
-                                onClick={() => handleClick('Tables')}
-                                className={`menu-item gap-2 group ${selected === 'Tables' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                                onClick={() => handleClick('Single Invoice')}
+                                className={`menu-item gap-2 group ${selected === 'Single Invoice' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
                                 <a
-                                    href="#"
-                                    onClick={() => handleClick('Tables')}
-                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Tables') || (page === 'basicTables' || page === 'dataTables') ? 'menu-item-active' : 'menu-item-inactive'}`}
+                                    href="/single-invoice"
+                                    onClick={() => handleClick('Single Invoice')}
+                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Single Invoice') || (page === 'basicTables' || page === 'dataTables') ? 'menu-item-active' : 'menu-item-inactive'}`}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sheet-icon lucide-sheet"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg>
 
                                     <span
                                         className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
                                     >
-                                        Tables
+                                        Single Invoice
                                     </span>
 
                                     <svg
-                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Tables') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
+                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Single Invoice') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
                                         width="20"
                                         height="20"
                                         viewBox="0 0 20 20"
@@ -276,27 +276,45 @@ export default function Sidebar({ page, sidebarToggle }) {
                                         />
                                     </svg>
                                 </a>
-
-                                {/* <!-- Dropdown Menu Start --> */}
-                                <div
-                                    className={`overflow-hidden transform translate ${(selected === 'Tables') ? 'block' : 'hidden'}`}
-                                >
-                                    <ul
-                                        className={`flex flex-col gap-1 mt-2 menu-dropdown pl-9 ${sidebarToggle ? 'lg:hidden' : 'flex'}`}
-                                    >
-                                        <li>
-                                            <a
-                                                href="basic-tables.html"
-                                                className={`menu-dropdown-item group font-medium text-sm ${page === 'basicTables' ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive'}`}
-                                            >
-                                                Basic Tables
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                                {/* <!-- Dropdown Menu End --> */}
                             </li>
-                            {/* <!-- Menu Item Tables --> */}
+                            {/* <!-- Menu Item Single Invoice --> */}
+
+                            {/* <!-- Menu Item Create Invoice --> */}
+                            <li
+                                onClick={() => handleClick('Create Invoice')}
+                                className={`menu-item gap-2 group ${selected === 'Create Invoice' ? 'menu-item-active bg-[#ecf3fe] text-[#5179fa]' : 'menu-item-inactive hover:bg-[#ecf3fe]'}`}>
+                                <a
+                                    href="/create-invoice"
+                                    onClick={() => handleClick('Create Invoice')}
+                                    className={`menu-item m-2 flex gap-2 ${(selected === 'Create Invoice') || (page === 'basicTables' || page === 'dataTables') ? 'menu-item-active' : 'menu-item-inactive'}`}
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sheet-icon lucide-sheet"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg>
+
+                                    <span
+                                        className={`menu-item-text font-medium text-sm ${sidebarToggle ? 'lg:hidden' : ''}`}
+                                    >
+                                        Create Invoice
+                                    </span>
+
+                                    <svg
+                                        className={`menu-item-arrow absolute right-2.5 top-1/2 -translate-y-1/2 stroke-current ${(selected === 'Create Invoice') ? 'menu-item-arrow-active' : 'menu-item-arrow-inactive', sidebarToggle ? 'lg:hidden' : ''}`}
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 20 20"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M4.79175 7.39584L10.0001 12.6042L15.2084 7.39585"
+                                            stroke=""
+                                            strokeWidth="1.5"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </a>
+                            </li>
+                            {/* <!-- Menu Item Create Invoice --> */}
 
                             {/* <!-- Menu Item Pages --> */}
                             <li
